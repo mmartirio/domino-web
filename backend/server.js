@@ -110,6 +110,15 @@ async function handleMessage(clientId, data, ws) {
       gameManager.startGame(payload.gameId);
       await saveGameState();
       broadcastGameState();
+      
+      // Se a IA começa, fazer a primeira jogada
+      const startedGame = gameManager.getGame(payload.gameId);
+      const currentPlayer = startedGame.players[startedGame.currentPlayerIndex];
+      if (currentPlayer.isAI) {
+        setTimeout(async () => {
+          await handleAITurn(startedGame);
+        }, 1500);
+      }
       break;
       
     case 'PLAY_PIECE':

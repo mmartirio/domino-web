@@ -2,6 +2,7 @@ import './DominoPiece.css';
 
 function DominoPiece({ piece, orientation = 'normal', className = '' }) {
   const [top, bottom] = orientation === 'reversed' ? [piece[1], piece[0]] : piece;
+  const isDouble = piece[0] === piece[1];
   
   const renderDots = (value) => {
     const positions = {
@@ -27,7 +28,7 @@ function DominoPiece({ piece, orientation = 'normal', className = '' }) {
   };
   
   return (
-    <div className={`domino-piece ${className}`}>
+    <div className={`domino-piece ${isDouble ? 'double' : ''} ${className}`}>
       <div className="half top">
         {renderDots(top)}
       </div>

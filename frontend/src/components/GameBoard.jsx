@@ -5,22 +5,80 @@ import './GameBoard.css';
 function GameBoard({ game, clientId, startGame, playPiece, passTurn, newRound, leaveGame }) {
   const [selectedPiece, setSelectedPiece] = useState(null);
   const [isShuffling, setIsShuffling] = useState(false);
+  const [draggedPiece, setDraggedPiece] = useState(null);
+  const [isInitialShuffle, setIsInitialShuffle] = useState(false);
   
   const currentPlayer = game.players.find(p => p.id === clientId);
   const isMyTurn = game.started && game.players[game.currentPlayerIndex]?.id === clientId;
   const turnPlayer = game.players[game.currentPlayerIndex];
   
   useEffect(() => {
-    if (game.started && game.board.length === 0) {
+    // Animação inicial ao começar o jogo pela primeira vez
+    if (game.started && game.round === 1 && !isInitialShuffle) {
+      setIsInitialShuffle(true);
+      setIsShuffling(true);
+      setTimeout(() => {
+        setIsShuffling(false);
+      }, 5000);
+    }
+    // Animação rápida para novas rodadas
+    else if (game.started && game.board.length === 0 && game.round > 1) {
       setIsShuffling(true);
       setTimeout(() => setIsShuffling(false), 2000);
     }
-  }, [game.round]);
+  }, [game.round, game.started]);
   
-  const handlePlayPiece = (side) => {
-    if (selectedPiece && isMyTurn) {
-      playPiece(selectedPiece, side);
+  const handlePlayPiece = (side, piece = null) => {
+    const pieceToPlay = piece || selectedPiece;
+    if (pieceToPlay && isMyTurn) {
+      playPiece(pieceToPlay, side);
       setSelectedPiece(null);
+      setDraggedPiece(null);
+    }
+  };
+
+  const handleDoubleClick = (piece) => {
+    if (!isMyTurn) return;
+    
+    if (game.board.length === 0) {
+      // Primeira jogada - jogar direto
+      handlePlayPiece('left', piece);
+    } else {
+      // Verificar em qual lado a peça pode ser jogada
+      const leftEnd = game.board[0].piece[game.board[0].orientation === 'normal' ? 0 : 1];
+      const rightEnd = game.board[game.board.length - 1].piece[
+        game.board[game.board.length - 1].orientation === 'normal' ? 1 : 0
+      ];
+      
+      const canPlayLeft = piece[0] === leftEnd || piece[1] === leftEnd;
+      const canPlayRight = piece[0] === rightEnd || piece[1] === rightEnd;
+      
+      if (canPlayLeft && !canPlayRight) {
+        handlePlayPiece('left', piece);
+      } else if (canPlayRight && !canPlayLeft) {
+        handlePlayPiece('right', piece);
+      } else if (canPlayLeft && canPlayRight) {
+        // Pode jogar nos dois lados - escolher direita por padrão
+        handlePlayPiece('right', piece);
+      }
+    }
+  };
+
+  const handleDragStart = (e, piece) => {
+    if (!isMyTurn) return;
+    setDraggedPiece(piece);
+    e.dataTransfer.effectAllowed = 'move';
+  };
+
+  const handleDragOver = (e) => {
+    e.preventDefault();
+    e.dataTransfer.dropEffect = 'move';
+  };
+
+  const handleDrop = (e, side) => {
+    e.preventDefault();
+    if (draggedPiece) {
+      handlePlayPiece(side, draggedPiece);
     }
   };
   
@@ -167,8 +225,13 @@ function GameBoard({ game, clientId, startGame, playPiece, passTurn, newRound, l
         {!isShuffling && (
           <>
             {game.board.length === 0 ? (
-              <div className="empty-board">
+              <div 
+                className="empty-board"
+                onDragOver={handleDragOver}
+                onDrop={(e) => handleDrop(e, 'left')}
+              >
                 <p>Faça a primeira jogada!</p>
+                <p className="drop-hint">Arraste uma peça ou dê duplo clique</p>
                 {selectedPiece && isMyTurn && (
                   <button
                     className="play-first-btn"
@@ -181,8 +244,10 @@ function GameBoard({ game, clientId, startGame, playPiece, passTurn, newRound, l
             ) : (
               <>
                 <button
-                  className={`play-side-btn left ${selectedPiece ? 'active' : ''}`}
+                  className={`play-side-btn left ${selectedPiece || draggedPiece ? 'active' : ''}`}
                   onClick={() => handlePlayPiece('left')}
+                  onDragOver={handleDragOver}
+                  onDrop={(e) => handleDrop(e, 'left')}
                   disabled={!selectedPiece || !isMyTurn}
                 >
                   ⬅ Jogar Esquerda
@@ -199,8 +264,10 @@ function GameBoard({ game, clientId, startGame, playPiece, passTurn, newRound, l
                 </div>
                 
                 <button
-                  className={`play-side-btn right ${selectedPiece ? 'active' : ''}`}
+                  className={`play-side-btn right ${selectedPiece || draggedPiece ? 'active' : ''}`}
                   onClick={() => handlePlayPiece('right')}
+                  onDragOver={handleDragOver}
+                  onDrop={(e) => handleDrop(e, 'right')}
                   disabled={!selectedPiece || !isMyTurn}
                 >
                   Jogar Direita ➡
@@ -229,11 +296,14 @@ function GameBoard({ game, clientId, startGame, playPiece, passTurn, newRound, l
                 className={`hand-piece ${
                   selectedPiece === piece ? 'selected' : ''
                 } ${isMyTurn && canPlayPiece(piece) ? 'playable' : ''}`}
+                draggable={isMyTurn}
+                onDragStart={(e) => handleDragStart(e, piece)}
                 onClick={() => {
                   if (isMyTurn) {
                     setSelectedPiece(selectedPiece === piece ? null : piece);
                   }
                 }}
+                onDoubleClick={() => handleDoubleClick(piece)}
               >
                 <DominoPiece piece={piece} />
               </div>

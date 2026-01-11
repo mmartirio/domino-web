@@ -79,3 +79,12 @@
   width: 6px;
   height: 6px;
 }
+
+/* Carroças (peças com números iguais) ficam verticais no tabuleiro */
+.board .domino-piece.double {
+  transform: rotate(90deg);
+}
+
+.board .domino-piece.double:hover {
+  transform: rotate(90deg) scale(1.05);
+}

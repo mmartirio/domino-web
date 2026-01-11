@@ -150,20 +150,82 @@
   flex-direction: column;
   align-items: center;
   gap: 20px;
+  width: 100%;
 }
 
 .shuffle-pieces {
-  display: flex;
-  gap: 10px;
-  flex-wrap: wrap;
-  justify-content: center;
+  position: relative;
+  width: 300px;
+  height: 300px;
+  perspective: 1000px;
+  animation: rotate-circle 3s linear infinite;
+}
+
+.animate-shuffle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  animation: piece-rotate 2s ease-in-out infinite;
+}
+
+/* Posicionar cada peça em círculo */
+.animate-shuffle:nth-child(1) { 
+  transform: translate(-50%, -50%) rotate(0deg) translateY(-120px) rotate(0deg);
+}
+.animate-shuffle:nth-child(2) { 
+  transform: translate(-50%, -50%) rotate(36deg) translateY(-120px) rotate(-36deg);
+}
+.animate-shuffle:nth-child(3) { 
+  transform: translate(-50%, -50%) rotate(72deg) translateY(-120px) rotate(-72deg);
+}
+.animate-shuffle:nth-child(4) { 
+  transform: translate(-50%, -50%) rotate(108deg) translateY(-120px) rotate(-108deg);
+}
+.animate-shuffle:nth-child(5) { 
+  transform: translate(-50%, -50%) rotate(144deg) translateY(-120px) rotate(-144deg);
+}
+.animate-shuffle:nth-child(6) { 
+  transform: translate(-50%, -50%) rotate(180deg) translateY(-120px) rotate(-180deg);
+}
+.animate-shuffle:nth-child(7) { 
+  transform: translate(-50%, -50%) rotate(216deg) translateY(-120px) rotate(-216deg);
+}
+.animate-shuffle:nth-child(8) { 
+  transform: translate(-50%, -50%) rotate(252deg) translateY(-120px) rotate(-252deg);
+}
+.animate-shuffle:nth-child(9) { 
+  transform: translate(-50%, -50%) rotate(288deg) translateY(-120px) rotate(-288deg);
+}
+.animate-shuffle:nth-child(10) { 
+  transform: translate(-50%, -50%) rotate(324deg) translateY(-120px) rotate(-324deg);
+}
+
+@keyframes rotate-circle {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes piece-rotate {
+  0%, 100% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  50% {
+    opacity: 0.7;
+    transform: translate(-50%, -50%) scale(1.2);
+  }
 }
 
 .shuffle-text {
-  font-size: 20px;
+  font-size: 24px;
   font-weight: 600;
   color: #667eea;
   animation: pulse 1s ease infinite;
+  text-align: center;
 }
 
 .empty-board {
@@ -175,6 +237,21 @@
   align-items: center;
   gap: 20px;
   padding: 40px;
+  border: 3px dashed rgba(102, 126, 234, 0.3);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.05);
+  transition: all 0.3s ease;
+}
+
+.empty-board:hover {
+  border-color: rgba(102, 126, 234, 0.6);
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.drop-hint {
+  font-size: 14px;
+  color: #667eea;
+  font-style: italic;
 }
 
 .play-first-btn {
@@ -202,11 +279,35 @@
 
 .board {
   display: flex;
-  gap: 5px;
-  flex-wrap: wrap;
+  gap: 15px;
   justify-content: center;
   align-items: center;
   flex: 1;
+  transform: rotate(-25deg);
+  transform-origin: center;
+  padding: 60px;
+}
+
+.board > * {
+  animation: piece-enter 0.5s ease forwards;
+  /* Compensar rotação do board - peças NORMAIS ficam verticais */
+  transform: rotate(115deg);
+}
+
+.board > .domino-piece.double {
+  /* Carroças ficam HORIZONTAIS */
+  transform: rotate(25deg) !important;
+}
+
+@keyframes piece-enter {
+  from {
+    opacity: 0;
+    transform: rotate(115deg) scale(0.5) translateY(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: rotate(115deg) scale(1) translateY(0);
+  }
 }
 
 .play-side-btn {
@@ -277,6 +378,7 @@
   border: 3px solid transparent;
   border-radius: 8px;
   padding: 5px;
+  position: relative;
 }
 
 .hand-piece:hover {
@@ -286,10 +388,21 @@
 .hand-piece.selected {
   border-color: #667eea;
   background: #f8f9ff;
+  transform: translateY(-10px);
 }
 
 .hand-piece.playable {
   box-shadow: 0 0 15px rgba(102, 126, 234, 0.5);
+  animation: pulse-glow 1.5s ease-in-out infinite;
+}
+
+.hand-piece[draggable="true"] {
+  cursor: grab;
+}
+
+.hand-piece[draggable="true"]:active {
+  cursor: grabbing;
+  opacity: 0.5;
 }
 
 .other-players {

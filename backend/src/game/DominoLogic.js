@@ -20,8 +20,16 @@ class DominoLogic {
     return shuffled;
   }
 
-  // Determinar quem começa (maior carroça ou maior peça)
+  // Determinar quem começa (SEMPRE quem tem o 6|6)
   static determineFirstPlayer(players) {
+    // Verificar quem tem o 6|6 - essa pessoa SEMPRE começa
+    for (let index = 0; index < players.length; index++) {
+      if (players[index].hand.some(piece => piece[0] === 6 && piece[1] === 6)) {
+        return index;
+      }
+    }
+
+    // Fallback: Se ninguém tem o 6|6, usar maior carroça ou maior peça
     let maxPiece = [-1, -1];
     let firstPlayerIndex = 0;
 
@@ -50,7 +58,10 @@ class DominoLogic {
 
   // Verificar se uma jogada é válida
   static isValidMove(board, piece, side) {
-    if (board.length === 0) return true;
+    // Primeira jogada: apenas 6|6 pode ser jogada
+    if (board.length === 0) {
+      return piece[0] === 6 && piece[1] === 6;
+    }
     
     const [left, right] = this.getBoardEnds(board);
     
@@ -155,7 +166,9 @@ class DominoLogic {
   // Obter jogadas possíveis para uma mão
   static getPossibleMoves(board, hand) {
     if (board.length === 0) {
-      return hand.map(piece => ({ piece, side: 'initial' }));
+      // Primeira jogada: apenas 6|6 pode ser jogado
+      const sixSix = hand.find(piece => piece[0] === 6 && piece[1] === 6);
+      return sixSix ? [{ piece: sixSix, side: 'initial' }] : [];
     }
     
     const [left, right] = this.getBoardEnds(board);

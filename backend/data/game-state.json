@@ -1,42 +1,42 @@
 {
   "games": [
     {
-      "id": "b3f05d9f-645a-403a-b03b-06b90d85e104",
+      "id": "b0f53dda-075a-4f85-ac6e-295cf6bf6762",
       "mode": "pvc",
       "playerCount": 2,
       "teamMode": false,
       "players": [
         {
-          "id": "64c86796-b376-45e4-975c-bbc18fddc040",
+          "id": "d27760e4-7072-4688-97b3-786f3ef8236e",
           "name": "Marcos",
           "hand": [
             [
-              6,
-              6
+              2,
+              5
             ],
             [
-              4,
-              6
+              3,
+              3
+            ],
+            [
+              3,
+              5
+            ],
+            [
+              1,
+              5
+            ],
+            [
+              1,
+              4
             ],
             [
               0,
               2
             ],
             [
-              0,
-              6
-            ],
-            [
-              5,
-              6
-            ],
-            [
-              5,
-              5
-            ],
-            [
-              0,
-              4
+              1,
+              1
             ]
           ],
           "team": null,
@@ -44,36 +44,36 @@
           "passedTurn": false
         },
         {
-          "id": "ai-394b6cde-4f5a-49ab-9bef-73350b93aebb",
+          "id": "ai-e29a2b0b-990b-44de-b65d-8e81a2088e34",
           "name": "TinyOllama",
           "hand": [
             [
-              3,
-              6
-            ],
-            [
-              1,
-              1
+              0,
+              4
             ],
             [
               1,
               2
             ],
             [
-              3,
-              3
-            ],
-            [
               0,
-              5
-            ],
-            [
-              3,
-              4
+              6
             ],
             [
               2,
               2
+            ],
+            [
+              2,
+              6
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              1,
+              6
             ]
           ],
           "team": null,
@@ -85,59 +85,59 @@
       "pieces": [
         [
           0,
+          1
+        ],
+        [
+          2,
           3
-        ],
-        [
-          1,
-          6
-        ],
-        [
-          1,
-          4
         ],
         [
           0,
           0
         ],
         [
-          1,
-          5
+          0,
+          3
         ],
         [
           4,
-          5
-        ],
-        [
-          2,
-          3
-        ],
-        [
-          1,
-          3
-        ],
-        [
-          2,
           6
         ],
         [
-          3,
+          5,
+          6
+        ],
+        [
+          0,
           5
         ],
         [
-          2,
-          4
+          1,
+          3
         ],
         [
           4,
           4
         ],
         [
-          0,
-          1
+          5,
+          5
         ],
         [
-          2,
+          3,
+          4
+        ],
+        [
+          4,
           5
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          6,
+          6
         ]
       ],
       "currentPlayerIndex": 0,
@@ -146,15 +146,1059 @@
       "winner": null,
       "round": 1,
       "scores": {
-        "64c86796-b376-45e4-975c-bbc18fddc040": 0,
-        "ai-394b6cde-4f5a-49ab-9bef-73350b93aebb": 0
+        "d27760e4-7072-4688-97b3-786f3ef8236e": 0,
+        "ai-e29a2b0b-990b-44de-b65d-8e81a2088e34": 0
       },
       "matchScores": {
-        "64c86796-b376-45e4-975c-bbc18fddc040": 0,
-        "ai-394b6cde-4f5a-49ab-9bef-73350b93aebb": 0
+        "d27760e4-7072-4688-97b3-786f3ef8236e": 0,
+        "ai-e29a2b0b-990b-44de-b65d-8e81a2088e34": 0
       },
       "bestOf": 3,
-      "createdAt": "2026-01-11T20:42:28.506Z"
+      "createdAt": "2026-01-11T21:22:09.496Z"
+    },
+    {
+      "id": "35392a21-6a04-4b90-80d8-4d23bcf66109",
+      "mode": "pvc",
+      "playerCount": 2,
+      "teamMode": false,
+      "players": [
+        {
+          "id": "6bd1d8c7-f8d9-4bd3-aa4e-0b10ed5669b8",
+          "name": "Marcos",
+          "hand": [
+            [
+              5,
+              6
+            ]
+          ],
+          "team": null,
+          "isAI": false,
+          "passedTurn": true
+        },
+        {
+          "id": "ai-bb0a2c53-e43e-4789-ade9-790be77244f8",
+          "name": "TinyOllama",
+          "hand": [
+            [
+              0,
+              2
+            ]
+          ],
+          "team": null,
+          "isAI": true,
+          "passedTurn": true
+        }
+      ],
+      "board": [
+        {
+          "piece": [
+            3,
+            4
+          ],
+          "orientation": "normal",
+          "side": "left"
+        },
+        {
+          "piece": [
+            4,
+            4
+          ],
+          "orientation": "normal",
+          "side": "left"
+        },
+        {
+          "piece": [
+            4,
+            5
+          ],
+          "orientation": "normal",
+          "side": "left"
+        },
+        {
+          "piece": [
+            1,
+            5
+          ],
+          "orientation": "reversed",
+          "side": "left"
+        },
+        {
+          "piece": [
+            1,
+            6
+          ],
+          "orientation": "normal",
+          "side": "left"
+        },
+        {
+          "piece": [
+            6,
+            6
+          ],
+          "orientation": "normal",
+          "side": "initial"
+        },
+        {
+          "piece": [
+            3,
+            6
+          ],
+          "orientation": "reversed",
+          "side": "right"
+        },
+        {
+          "piece": [
+            3,
+            5
+          ],
+          "orientation": "normal",
+          "side": "right"
+        },
+        {
+          "piece": [
+            2,
+            5
+          ],
+          "orientation": "reversed",
+          "side": "right"
+        },
+        {
+          "piece": [
+            2,
+            3
+          ],
+          "orientation": "normal",
+          "side": "right"
+        },
+        {
+          "piece": [
+            0,
+            3
+          ],
+          "orientation": "reversed",
+          "side": "right"
+        },
+        {
+          "piece": [
+            0,
+            1
+          ],
+          "orientation": "normal",
+          "side": "right"
+        }
+      ],
+      "pieces": [
+        [
+          2,
+          4
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "currentPlayerIndex": 1,
+      "started": true,
+      "finished": true,
+      "winner": "ai-bb0a2c53-e43e-4789-ade9-790be77244f8",
+      "round": 3,
+      "scores": {
+        "6bd1d8c7-f8d9-4bd3-aa4e-0b10ed5669b8": 0,
+        "ai-bb0a2c53-e43e-4789-ade9-790be77244f8": 0
+      },
+      "matchScores": {
+        "6bd1d8c7-f8d9-4bd3-aa4e-0b10ed5669b8": 0,
+        "ai-bb0a2c53-e43e-4789-ade9-790be77244f8": 2
+      },
+      "bestOf": 3,
+      "createdAt": "2026-01-11T21:32:41.395Z"
+    },
+    {
+      "id": "d93b9017-ff67-4f15-8266-ffa9cee9bcd6",
+      "mode": "pvc",
+      "playerCount": 2,
+      "teamMode": false,
+      "players": [
+        {
+          "id": "a9a3f987-daf9-4972-9e40-913bc1774519",
+          "name": "Marcos",
+          "hand": [
+            [
+              1,
+              1
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "team": null,
+          "isAI": false,
+          "passedTurn": true
+        },
+        {
+          "id": "ai-6bd13e61-78a3-411d-bf48-b1356f95b626",
+          "name": "TinyOllama",
+          "hand": [
+            [
+              3,
+              5
+            ],
+            [
+              3,
+              3
+            ],
+            [
+              1,
+              3
+            ]
+          ],
+          "team": null,
+          "isAI": true,
+          "passedTurn": true
+        }
+      ],
+      "board": [
+        {
+          "piece": [
+            2,
+            4
+          ],
+          "orientation": "reversed",
+          "side": "left"
+        },
+        {
+          "piece": [
+            2,
+            6
+          ],
+          "orientation": "normal",
+          "side": "left"
+        },
+        {
+          "piece": [
+            6,
+            6
+          ],
+          "orientation": "normal",
+          "side": "initial"
+        },
+        {
+          "piece": [
+            4,
+            6
+          ],
+          "orientation": "reversed",
+          "side": "right"
+        },
+        {
+          "piece": [
+            4,
+            4
+          ],
+          "orientation": "normal",
+          "side": "right"
+        },
+        {
+          "piece": [
+            1,
+            4
+          ],
+          "orientation": "reversed",
+          "side": "right"
+        },
+        {
+          "piece": [
+            1,
+            2
+          ],
+          "orientation": "normal",
+          "side": "right"
+        },
+        {
+          "piece": [
+            2,
+            2
+          ],
+          "orientation": "normal",
+          "side": "right"
+        }
+      ],
+      "pieces": [
+        [
+          3,
+          4
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          5,
+          6
+        ]
+      ],
+      "currentPlayerIndex": 1,
+      "started": true,
+      "finished": true,
+      "winner": "a9a3f987-daf9-4972-9e40-913bc1774519",
+      "round": 3,
+      "scores": {
+        "a9a3f987-daf9-4972-9e40-913bc1774519": 0,
+        "ai-6bd13e61-78a3-411d-bf48-b1356f95b626": 0
+      },
+      "matchScores": {
+        "a9a3f987-daf9-4972-9e40-913bc1774519": 2,
+        "ai-6bd13e61-78a3-411d-bf48-b1356f95b626": 0
+      },
+      "bestOf": 3,
+      "createdAt": "2026-01-11T21:38:15.408Z"
+    },
+    {
+      "id": "51af1111-3787-420d-af39-2d2c4537bfa9",
+      "mode": "pvc",
+      "playerCount": 2,
+      "teamMode": false,
+      "players": [
+        {
+          "id": "5af64472-dbcd-47ec-92ab-005a34df92ea",
+          "name": "Marcos",
+          "hand": [
+            [
+              0,
+              4
+            ],
+            [
+              2,
+              5
+            ],
+            [
+              5,
+              5
+            ],
+            [
+              1,
+              6
+            ],
+            [
+              1,
+              5
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "team": null,
+          "isAI": false,
+          "passedTurn": false
+        },
+        {
+          "id": "ai-8729c55d-5321-422a-a14b-1bc1b4fc64db",
+          "name": "TinyOllama",
+          "hand": [
+            [
+              3,
+              6
+            ],
+            [
+              3,
+              3
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              3,
+              5
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              5
+            ]
+          ],
+          "team": null,
+          "isAI": true,
+          "passedTurn": false
+        }
+      ],
+      "board": [
+        {
+          "piece": [
+            0,
+            6
+          ],
+          "orientation": "normal",
+          "side": "left"
+        },
+        {
+          "piece": [
+            6,
+            6
+          ],
+          "orientation": "normal",
+          "side": "initial"
+        }
+      ],
+      "pieces": [
+        [
+          4,
+          6
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          0,
+          3
+        ]
+      ],
+      "currentPlayerIndex": 0,
+      "started": true,
+      "finished": false,
+      "winner": null,
+      "round": 1,
+      "scores": {
+        "5af64472-dbcd-47ec-92ab-005a34df92ea": 0,
+        "ai-8729c55d-5321-422a-a14b-1bc1b4fc64db": 0
+      },
+      "matchScores": {
+        "5af64472-dbcd-47ec-92ab-005a34df92ea": 0,
+        "ai-8729c55d-5321-422a-a14b-1bc1b4fc64db": 0
+      },
+      "bestOf": 3,
+      "createdAt": "2026-01-11T21:44:28.650Z"
+    },
+    {
+      "id": "118810b4-aca8-4f6d-beff-cb7730d9c644",
+      "mode": "pvc",
+      "playerCount": 2,
+      "teamMode": false,
+      "players": [
+        {
+          "id": "9a05b771-31e7-47bd-a84f-38a2a1bdddfd",
+          "name": "Marcos",
+          "hand": [
+            [
+              2,
+              5
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              4,
+              4
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              1,
+              6
+            ],
+            [
+              3,
+              5
+            ],
+            [
+              4,
+              6
+            ]
+          ],
+          "team": null,
+          "isAI": false,
+          "passedTurn": false
+        },
+        {
+          "id": "ai-447718c8-8164-450f-a137-27b474fbb9cc",
+          "name": "TinyOllama",
+          "hand": [
+            [
+              4,
+              5
+            ],
+            [
+              2,
+              6
+            ],
+            [
+              3,
+              6
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              6,
+              6
+            ]
+          ],
+          "team": null,
+          "isAI": true,
+          "passedTurn": false
+        }
+      ],
+      "board": [],
+      "pieces": [
+        [
+          3,
+          4
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "currentPlayerIndex": 1,
+      "started": true,
+      "finished": false,
+      "winner": null,
+      "round": 1,
+      "scores": {
+        "9a05b771-31e7-47bd-a84f-38a2a1bdddfd": 0,
+        "ai-447718c8-8164-450f-a137-27b474fbb9cc": 0
+      },
+      "matchScores": {
+        "9a05b771-31e7-47bd-a84f-38a2a1bdddfd": 0,
+        "ai-447718c8-8164-450f-a137-27b474fbb9cc": 0
+      },
+      "bestOf": 3,
+      "createdAt": "2026-01-11T21:46:21.294Z"
+    },
+    {
+      "id": "6302b835-d16e-4e31-9890-d48ae8f43c55",
+      "mode": "pvc",
+      "playerCount": 2,
+      "teamMode": false,
+      "players": [
+        {
+          "id": "433548f7-15bc-4e40-b7bd-431c7e7c4ec5",
+          "name": "Marcos",
+          "hand": [
+            [
+              2,
+              3
+            ],
+            [
+              4,
+              6
+            ],
+            [
+              3,
+              5
+            ],
+            [
+              4,
+              4
+            ],
+            [
+              1,
+              5
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              0,
+              3
+            ]
+          ],
+          "team": null,
+          "isAI": false,
+          "passedTurn": false
+        },
+        {
+          "id": "ai-72414ca2-ecbd-4786-b79e-37ad253e2083",
+          "name": "TinyOllama",
+          "hand": [
+            [
+              0,
+              5
+            ],
+            [
+              2,
+              6
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              6
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              6
+            ]
+          ],
+          "team": null,
+          "isAI": true,
+          "passedTurn": false
+        }
+      ],
+      "board": [],
+      "pieces": [
+        [
+          1,
+          4
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          4,
+          5
+        ]
+      ],
+      "currentPlayerIndex": 1,
+      "started": true,
+      "finished": false,
+      "winner": null,
+      "round": 1,
+      "scores": {
+        "433548f7-15bc-4e40-b7bd-431c7e7c4ec5": 0,
+        "ai-72414ca2-ecbd-4786-b79e-37ad253e2083": 0
+      },
+      "matchScores": {
+        "433548f7-15bc-4e40-b7bd-431c7e7c4ec5": 0,
+        "ai-72414ca2-ecbd-4786-b79e-37ad253e2083": 0
+      },
+      "bestOf": 3,
+      "createdAt": "2026-01-11T21:47:40.186Z"
+    },
+    {
+      "id": "65cee5b9-3ea4-4610-a546-92f6235a5082",
+      "mode": "pvc",
+      "playerCount": 2,
+      "teamMode": false,
+      "players": [
+        {
+          "id": "552df5c3-5d4c-44da-bc31-fd6e51c186aa",
+          "name": "Marcos",
+          "hand": [
+            [
+              4,
+              4
+            ],
+            [
+              2,
+              5
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              3,
+              5
+            ],
+            [
+              0,
+              2
+            ]
+          ],
+          "team": null,
+          "isAI": false,
+          "passedTurn": false
+        },
+        {
+          "id": "ai-388bb862-3e8a-453e-806b-7c86f2f10680",
+          "name": "TinyOllama",
+          "hand": [
+            [
+              3,
+              3
+            ],
+            [
+              1,
+              5
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              3,
+              6
+            ]
+          ],
+          "team": null,
+          "isAI": true,
+          "passedTurn": false
+        }
+      ],
+      "board": [
+        {
+          "piece": [
+            4,
+            6
+          ],
+          "orientation": "reversed",
+          "side": "left"
+        },
+        {
+          "piece": [
+            0,
+            4
+          ],
+          "orientation": "reversed",
+          "side": "left"
+        },
+        {
+          "piece": [
+            0,
+            6
+          ],
+          "orientation": "normal",
+          "side": "left"
+        },
+        {
+          "piece": [
+            6,
+            6
+          ],
+          "orientation": "normal",
+          "side": "initial"
+        }
+      ],
+      "pieces": [
+        [
+          1,
+          6
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          1,
+          3
+        ]
+      ],
+      "currentPlayerIndex": 0,
+      "started": true,
+      "finished": false,
+      "winner": null,
+      "round": 1,
+      "scores": {
+        "552df5c3-5d4c-44da-bc31-fd6e51c186aa": 0,
+        "ai-388bb862-3e8a-453e-806b-7c86f2f10680": 0
+      },
+      "matchScores": {
+        "552df5c3-5d4c-44da-bc31-fd6e51c186aa": 0,
+        "ai-388bb862-3e8a-453e-806b-7c86f2f10680": 0
+      },
+      "bestOf": 3,
+      "createdAt": "2026-01-11T21:52:12.271Z"
     }
   ]
 }
