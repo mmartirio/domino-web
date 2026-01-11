@@ -1,0 +1,25 @@
+{
+  "name": "domino-game",
+  "version": "1.0.0",
+  "description": "Jogo de Dominó completo com React e Node.js",
+  "scripts": {
+    "install:all": "cd backend && npm install && cd ../frontend && npm install",
+    "dev:backend": "cd backend && npm start",
+    "dev:frontend": "cd frontend && npm run dev",
+    "dev": "concurrently \"npm run dev:backend\" \"npm run dev:frontend\"",
+    "build": "cd frontend && npm run build"
+  },
+  "keywords": [
+    "domino",
+    "game",
+    "react",
+    "nodejs",
+    "websocket",
+    "multiplayer"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}

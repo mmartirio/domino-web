@@ -1,0 +1,12 @@
+node_modules
+npm-debug.log
+.env
+.DS_Store
+dist
+build
+*.log
+.git
+.gitignore
+backend/node_modules
+frontend/node_modules
+backend/data/*.json

@@ -1,0 +1,61 @@
+version: '3.8'
+
+services:
+  # Backend - Node.js + Express + WebSocket
+  backend:
+    build: ./backend
+    container_name: domino-backend
+    ports:
+      - "3001:3001"
+    volumes:
+      - ./backend:/app
+      - /app/node_modules
+      - ./backend/data:/app/data
+    environment:
+      - NODE_ENV=production
+      - PORT=3001
+      - OLLAMA_URL=http://ollama:11434
+    networks:
+      - domino-network
+    restart: unless-stopped
+    depends_on:
+      - ollama
+
+  # Frontend - React + Vite
+  frontend:
+    build: ./frontend
+    container_name: domino-frontend
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+    environment:
+      - VITE_API_URL=http://localhost:3001
+      - VITE_WS_URL=ws://localhost:3001
+    networks:
+      - domino-network
+    restart: unless-stopped
+    depends_on:
+      - backend
+
+  # Ollama - IA Local (Opcional)
+  ollama:
+    image: ollama/ollama:latest
+    container_name: domino-ollama
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama-data:/root/.ollama
+    networks:
+      - domino-network
+    restart: unless-stopped
+    command: serve
+
+networks:
+  domino-network:
+    driver: bridge
+
+volumes:
+  ollama-data:
+    driver: local
